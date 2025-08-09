@@ -1,0 +1,92 @@
+site_name: 分布式存储文档
+site_description: 分布式存储（Ceph、GlusterFS 等）学习与实践文档
+site_author: rookie
+
+# 文档目录（需为 mkdocs.yml 的子目录）
+docs_dir: docs
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand        # 自动展开导航节点
+    - navigation.path
+    - navigation.indexes       # 支持章节索引页
+    - navigation.top           # 回到顶部按钮
+    - navigation.tabs          # 顶级导航显示为标签页
+    - navigation.tabs.sticky   # 标签页固定
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.action.edit
+    - content.action.view
+  palette:
+    # 浅色模式
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换至深色模式
+    # 深色模式
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换至浅色模式
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - tables
+  - attr_list
+  - def_list
+  - abbr
+  - footnotes
+  - md_in_html
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.details
+  - pymdownx.tabbed
+
+extra:
+  social: []
+
+use_directory_urls: true
+
+nav:
+  - 首页: index.md
+  - 基础概念:
+    - 分布式存储基础理论: 01-基础概念/01-distributed-storage-theory.md
+    - Ceph 存储系统介绍: 01-基础概念/02-ceph-introduction.md
+    - GlusterFS 存储系统介绍: 01-基础概念/03-glusterfs-introduction.md
+  - 对比分析:
+    - Ceph vs GlusterFS 对比分析: 02-对比分析/01-comparison.md
+  - 实践指南:
+    - 分布式存储快速入门指南: 03-实践指南/01-quick-start-guide.md
+  - 技术深度:
+    - 🔧 核心机制:
+      - 存储工作流程: 04-技术深度/01-storage-workflow.md
+      - 数据一致性机制: 04-技术深度/02-data-consistency.md
+      - 故障检测和恢复机制: 04-技术深度/10-fault-detection-recovery.md
+    - 🛡️ Ceph 技术详解:
+      - Ceph 强一致性机制: 04-技术深度/03-ceph-consistency-mechanism.md
+      - Ceph CRUSH 算法: 04-技术深度/05-ceph-crush-algorithm.md
+      - Ceph 归置组机制: 04-技术深度/06-ceph-placement-group.md
+      - Ceph RADOS 核心: 04-技术深度/07-ceph-rados-core.md
+      - 纠删码实现原理: 04-技术深度/08-erasure-coding-implementation.md
+    - 🗂️ GlusterFS 技术详解:
+      - GlusterFS 最终一致性机制: 04-技术深度/04-glusterfs-consistency-mechanism.md
+      - GlusterFS 转换器架构: 04-技术深度/09-glusterfs-translator-architecture.md
+  - 最佳实践:
+    - 分布式存储生产环境最佳实践: 05-最佳实践/01-best-practices.md
+
